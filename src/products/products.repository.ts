@@ -35,8 +35,9 @@ export class ProductsRepository{
     }
 
     // async addProducts(){
-       async addProducts() {
+       async addProducts(data) {
   const categories = await this.categoriesRepository.find();
+        const productsToSave = Array.isArray(data) ? data : [data];
 
   await Promise.all(
     data.map(async (element) => {
@@ -51,7 +52,7 @@ export class ProductsRepository{
       product.stock = element.stock;
       product.categories = category;
 
-      await this.productsRepository.save(product); // más directo
+      await this.productsRepository.save(product); 
     })
   );
 

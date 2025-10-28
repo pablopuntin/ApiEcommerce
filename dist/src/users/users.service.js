@@ -35,6 +35,12 @@ let UserService = class UserService {
         }
         return this.usersRepository.deleteUser(id);
     }
+    makeAdmin(id) {
+        if (!id) {
+            throw new common_1.NotFoundException(`Usuario con id ${id} no encontrado`);
+        }
+        return this.usersRepository.makeAdmin(id);
+    }
 };
 exports.UserService = UserService;
 exports.UserService = UserService = __decorate([

@@ -17,7 +17,6 @@ const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const categories_entity_1 = require("../categories/entities/categories.entity");
 const product_entity_1 = require("./entities/product.entity");
-const data = require("../../asset/data.json");
 const typeorm_2 = require("typeorm");
 let ProductsRepository = class ProductsRepository {
     productsRepository;
@@ -44,8 +43,9 @@ let ProductsRepository = class ProductsRepository {
         }
         return product;
     }
-    async addProducts() {
+    async addProducts(data) {
         const categories = await this.categoriesRepository.find();
+        const productsToSave = Array.isArray(data) ? data : [data];
         await Promise.all(data.map(async (element) => {
             const category = categories.find((cat) => cat.name === element.category);
             if (!category)

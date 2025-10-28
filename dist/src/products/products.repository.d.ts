@@ -7,6 +7,6 @@ export declare class ProductsRepository {
     constructor(productsRepository: Repository<Product>, categoriesRepository: Repository<Categories>);
     getProducts(page: number, limit: number): Promise<Product[]>;
     getProductById(id: string): Promise<string | Product>;
-    addProducts(): Promise<string>;
+    addProducts(data: any): Promise<string>;
     updateProduct(id: string, product: Product): Promise<Product | null>;
 }

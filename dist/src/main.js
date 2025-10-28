@@ -15,7 +15,7 @@ async function bootstrap() {
         .addBearerAuth()
         .build();
     const documentFactory = () => swagger_1.SwaggerModule.createDocument(app, config);
-    swagger_1.SwaggerModule.setup('api', app, documentFactory);
+    swagger_1.SwaggerModule.setup('apiPrueba', app, documentFactory);
     const configService = app.get(config_1.ConfigService);
     const port = configService.get('PORT') || 3000;
     await app.listen(port);

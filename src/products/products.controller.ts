@@ -7,7 +7,9 @@ import { Role } from "src/auth/roles.enum";
 import { Roles } from 'src/decorators/roles.decorator';
 import { RolesGuard } from 'src/auth/guard/roles.guard';
 import { ApiBearerAuth, ApiBody } from "@nestjs/swagger";
-import {UpdateProductDto} from './dto/update-product.dto'
+import {UpdateProductDto} from './dto/update-product.dto';
+import {CreateProductDto} from './dto/create-product.dto'
+import { Type } from 'class-transformer';
 
 
 @Controller('products')
@@ -21,9 +23,11 @@ export class ProductsController {
     return this.productService.getProducts(Number(1), Number(5));
   }
 
-  @Get ('seeder')
-  addProducts(){
-    return this.productService.addProducts();
+  @ApiBearerAuth()
+  @ApiBody({type: CreateProductDto})
+  @Post ('seeder')
+  addProducts(@Body() createProductDto: CreateProductDto){
+    return this.productService.addProducts(createProductDto );
   }
 
   

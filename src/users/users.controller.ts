@@ -52,4 +52,19 @@ export class UsersController {
   deleteUser(@Param('id', ParseUUIDPipe) id: string) {
     return this.userService.deleteUser((id));
   }
+
+  //hacer admin
+  @Put(':id/makeAdmin')
+  @ApiBearerAuth()
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(Role.Admin)
+  makeAdmin(@Param('id',ParseUUIDPipe )id: string){
+    return this.userService.makeAdmin((id));
+  }
+
+
+
+
+
+
 }

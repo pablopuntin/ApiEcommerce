@@ -58,4 +58,5 @@ export declare class UsersRepository {
         orders: import("../orders/entities/order.entity").Order[];
     }>;
     getUserByEmail(email: string): Promise<User | null>;
+    makeAdmin(id: string): Promise<void>;
 }

@@ -42,6 +42,9 @@ let UsersController = class UsersController {
     deleteUser(id) {
         return this.userService.deleteUser((id));
     }
+    makeAdmin(id) {
+        return this.userService.makeAdmin((id));
+    }
 };
 exports.UsersController = UsersController;
 __decorate([
@@ -87,6 +90,17 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "deleteUser", null);
+__decorate([
+    (0, common_1.Put)(':id/makeAdmin'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_2.UseGuards)(auth_guard_1.AuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)(roles_enum_1.Role.Admin),
+    openapi.ApiResponse({ status: 200 }),
+    __param(0, (0, common_1.Param)('id', common_1.ParseUUIDPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], UsersController.prototype, "makeAdmin", null);
 exports.UsersController = UsersController = __decorate([
     (0, common_1.Controller)('users'),
     __metadata("design:paramtypes", [users_service_1.UserService])

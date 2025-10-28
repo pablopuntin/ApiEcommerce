@@ -19,7 +19,7 @@ async function bootstrap() {
      .build();
 
   const documentFactory = () =>SwaggerModule.createDocument(app, config);
- SwaggerModule.setup('api', app, documentFactory);
+ SwaggerModule.setup('apiPrueba', app, documentFactory);
 
    const configService = app.get(ConfigService);
 const port = configService.get<number>('PORT') || 3000;

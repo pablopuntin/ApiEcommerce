@@ -46,4 +46,5 @@ export declare class UsersController {
         isAdmin: boolean;
         orders: import("../orders/entities/order.entity").Order[];
     }>;
+    makeAdmin(id: string): Promise<void>;
 }

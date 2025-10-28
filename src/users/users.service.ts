@@ -38,5 +38,16 @@ return this.usersRepository.getUserById(id)
     return this.usersRepository.deleteUser(id);
   } 
 
-
+  //hacer admin
+  makeAdmin(id:string){
+  if (!id){
+    throw new NotFoundException (`Usuario con id ${id} no encontrado`)
 }
+
+    return this.usersRepository.makeAdmin(id);
+
+  } 
+}
+
+
+

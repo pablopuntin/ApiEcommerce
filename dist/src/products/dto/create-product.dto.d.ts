@@ -1,7 +1,8 @@
 export declare class CreateProductDto {
-    name?: string;
-    description?: string;
-    price?: number;
-    available?: boolean;
-    imageUrl?: string;
+    name: string;
+    description: string;
+    price: number;
+    stock: number;
+    category: string;
+    imageURL: string;
 }

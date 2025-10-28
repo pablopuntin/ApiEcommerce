@@ -76,4 +76,12 @@ export class UsersRepository{
      return await this.usersRepository.findOneBy({email});
    }
 
+   //crear isAdmn
+   async makeAdmin (id: string){
+     const user = await this.usersRepository.findOneBy({id});
+    if (!user) throw new Error (`No existe usuario con id ${id}`);
+    user.isAdmin= true
+    this.usersRepository.save(user);
+   }
+
 }

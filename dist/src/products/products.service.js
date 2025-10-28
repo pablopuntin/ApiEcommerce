@@ -20,8 +20,8 @@ let ProductsService = class ProductsService {
     getProducts(page, limit) {
         return this.productsRepository.getProducts(page, limit);
     }
-    addProducts() {
-        return this.productsRepository.addProducts();
+    addProducts(data) {
+        return this.productsRepository.addProducts(data);
     }
     getProductById(id) {
         return this.productsRepository.getProductById(id);

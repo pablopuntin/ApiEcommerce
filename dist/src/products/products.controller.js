@@ -24,6 +24,7 @@ const roles_decorator_1 = require("../decorators/roles.decorator");
 const roles_guard_1 = require("../auth/guard/roles.guard");
 const swagger_1 = require("@nestjs/swagger");
 const update_product_dto_1 = require("./dto/update-product.dto");
+const create_product_dto_1 = require("./dto/create-product.dto");
 let ProductsController = class ProductsController {
     productService;
     constructor(productService) {
@@ -34,8 +35,8 @@ let ProductsController = class ProductsController {
             return this.productService.getProducts(Number(page), Number(limit));
         return this.productService.getProducts(Number(1), Number(5));
     }
-    addProducts() {
-        return this.productService.addProducts();
+    addProducts(createProductDto) {
+        return this.productService.addProducts(createProductDto);
     }
     getProductById(id) {
         return this.productService.getProductById(id);
@@ -55,10 +56,13 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], ProductsController.prototype, "getProducts", null);
 __decorate([
-    (0, common_1.Get)('seeder'),
-    openapi.ApiResponse({ status: 200, type: String }),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, swagger_1.ApiBody)({ type: create_product_dto_1.CreateProductDto }),
+    (0, common_1.Post)('seeder'),
+    openapi.ApiResponse({ status: 201, type: String }),
+    __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [create_product_dto_1.CreateProductDto]),
     __metadata("design:returntype", void 0)
 ], ProductsController.prototype, "addProducts", null);
 __decorate([
